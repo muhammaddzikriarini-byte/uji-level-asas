@@ -1,17 +1,24 @@
-# frontend
+# ATK Store
 
-A new Flutter project.
+ATK Store contains a Flutter client and a Node.js REST API.
 
-## Getting Started
+## Project structure
 
-This project is a starting point for a Flutter application.
+- `frontend/` - Flutter application
+- `backend/` - REST API
 
-A few resources to get you started if this is your first Flutter project:
+## Run the frontend
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```shell
+cd frontend
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run the backend
+
+```shell
+cd backend
+npm install
+npm start
+```
