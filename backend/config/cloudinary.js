@@ -1,7 +1,10 @@
-require("dotenv").config();
-
+const dotenv = require("dotenv");
 const cloudinary = require("cloudinary").v2;
 const path = require("path");
+
+dotenv.config({
+  path: path.join(__dirname, "..", ".env")
+});
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -25,13 +28,23 @@ async function uploadProductImage(file) {
     throw error;
   }
 
+  if (!file || !file.buffer) {
+    throw new Error("File gambar tidak ditemukan");
+  }
+
   const extension = path.extname(file.originalname).toLowerCase();
+
   const mimeType = {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".png": "image/png",
     ".webp": "image/webp",
   }[extension];
+
+  if (!mimeType) {
+    throw new Error("File harus berupa JPG, PNG, atau WEBP");
+  }
+
   const image = `data:${mimeType};base64,${file.buffer.toString("base64")}`;
 
   try {
@@ -42,7 +55,8 @@ async function uploadProductImage(file) {
 
     return result.secure_url;
   } catch (cause) {
-    console.error("Cloudinary upload error:", cause);
+    console.error("Cloudinary upload error:", cause.message);
+
     const error = new Error("Gagal mengunggah gambar ke Cloudinary");
     error.code = "CLOUDINARY_UPLOAD_FAILED";
     throw error;
