@@ -8,11 +8,17 @@ class ApiConfig {
   static const String products = "$baseUrl/api/products";
   static const String transactions = "$baseUrl/api/transactions";
 
-  static String productImage(String? filename) {
-    if (filename == null || filename.isEmpty) {
+  static String productImage(String? image) {
+    if (image == null || image.isEmpty) {
       return "";
     }
 
-    return "$baseUrl/uploads/$filename";
+    final imageUri = Uri.tryParse(image);
+    if (imageUri != null &&
+        (imageUri.scheme == "http" || imageUri.scheme == "https")) {
+      return image;
+    }
+
+    return "$baseUrl/uploads/$image";
   }
 }
