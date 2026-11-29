@@ -1,5 +1,5 @@
 class ApiConfig {
-  static const String baseUrl = "http://localhost:5000";
+  static const String baseUrl = "https://backend-dzikri-team.vercel.app";
 
   static const String login = "$baseUrl/api/auth/login";
   static const String register = "$baseUrl/api/auth/register";
