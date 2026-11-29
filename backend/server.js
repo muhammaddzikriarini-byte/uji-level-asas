@@ -18,13 +18,30 @@ const reportRoutes = require("./routes/reportRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+// CORS: izinkan frontend Vercel mengakses backend
+const corsOptions = {
+  origin: [
+    "https://uji-level-asas-frontend.vercel.app"
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "ATK Store API berhasil dijalankan",
+  });
+});
+
+app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
     message: "ATK Store API berhasil dijalankan",
