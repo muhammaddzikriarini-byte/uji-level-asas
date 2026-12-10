@@ -21,7 +21,8 @@ const PORT = process.env.PORT || 5000;
 // CORS: izinkan frontend Vercel mengakses backend
 const corsOptions = {
   origin: [
-    "https://uji-level-asas-frontend.vercel.app"
+    "https://uji-level-asas-frontend.vercel.app",
+    "https://fancy-centaur-256a24.netlify.app"
   ],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
